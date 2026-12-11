@@ -792,11 +792,11 @@ class OtakuBrowser(BrowserBase):
         rating = mal_res.get('rating') if mal_res else None
         info_rating = None
         if mal_res and isinstance(mal_res.get('score'), float):
-            info_rating = {'score': mal_res['score']}
+            info_rating = {'score': mal_res['score'], 'source': 'MAL'}
             if isinstance(mal_res.get('scored_by'), int):
                 info_rating['votes'] = mal_res['scored_by']
         elif anilist_res and anilist_res.get('averageScore'):
-            info_rating = {'score': anilist_res.get('averageScore') / 10.0}
+            info_rating = {'score': anilist_res.get('averageScore') / 10.0, 'source': 'AniList'}
             if anilist_res.get('stats') and anilist_res['stats'].get('scoreDistribution'):
                 total_votes = sum([score['amount'] for score in anilist_res['stats']['scoreDistribution']])
                 info_rating['votes'] = total_votes
@@ -866,6 +866,8 @@ class OtakuBrowser(BrowserBase):
         }
         if info_rating:
             info['rating'] = info_rating
+        if mal_res and 'score' in mal_res:
+            info['list_scores'] = {'MAL': self.mal_list_score(mal_res)}
         if playcount:
             info['playcount'] = playcount
         if premiered:
@@ -1051,11 +1053,11 @@ class OtakuBrowser(BrowserBase):
 
         try:
             if mal_res and isinstance(mal_res.get('score'), float):
-                kodi_meta['rating'] = {'score': mal_res['score']}
+                kodi_meta['rating'] = {'score': mal_res['score'], 'source': 'MAL'}
                 if isinstance(mal_res.get('scored_by'), int):
                     kodi_meta['rating']['votes'] = mal_res['scored_by']
             elif anilist_res and anilist_res.get('averageScore'):
-                kodi_meta['rating'] = {'score': anilist_res.get('averageScore') / 10.0}
+                kodi_meta['rating'] = {'score': anilist_res.get('averageScore') / 10.0, 'source': 'AniList'}
                 if anilist_res.get('stats') and anilist_res['stats'].get('scoreDistribution'):
                     total_votes = sum([score['amount'] for score in anilist_res['stats']['scoreDistribution']])
                     kodi_meta['rating']['votes'] = total_votes

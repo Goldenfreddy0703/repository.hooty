@@ -636,9 +636,11 @@ class MalBrowser(BrowserBase):
             pass
 
         if isinstance(res.get('score'), float):
-            info['rating'] = {'score': res['score']}
+            info['rating'] = {'score': res['score'], 'source': 'MAL'}
             if isinstance(res.get('scored_by'), int):
                 info['rating']['votes'] = res['scored_by']
+        if 'score' in res:
+            info['list_scores'] = {'MAL': self.mal_list_score(res)}
 
         if res.get('trailer'):
             info['trailer'] = f"plugin://plugin.video.youtube/play/?video_id={res['trailer']['youtube_id']}"
@@ -715,7 +717,7 @@ class MalBrowser(BrowserBase):
             pass
 
         if isinstance(res.get('score'), float):
-            kodi_meta['rating'] = {'score': res['score']}
+            kodi_meta['rating'] = {'score': res['score'], 'source': 'MAL'}
             if isinstance(res.get('scored_by'), int):
                 kodi_meta['rating']['votes'] = res['scored_by']
 

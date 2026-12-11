@@ -270,8 +270,34 @@ def cache_get(key):
         return cur.fetchone()
 
 
+def cache_get_many(keys):
+    """Rows for several cache keys in one query: {key: row}."""
+    keys = list(keys)
+    if not keys:
+        return {}
+    _init_cache_table()
+    rows = {}
+    with SQL(control.cacheFile) as cur:
+        for start in range(0, len(keys), 500):  # SQLite caps the number of query parameters
+            chunk = keys[start:start + 500]
+            cur.execute(f'SELECT * FROM cache WHERE key IN ({",".join("?" * len(chunk))})', chunk)
+            rows.update((row['key'], row) for row in cur.fetchall())
+    return rows
+
+
 def cache_insert(key, value):
     _cache_write(key, value)
+
+
+def cache_insert_many(values):
+    """Write several cache entries ({key: value}) in one transaction."""
+    if not values:
+        return
+    _init_cache_table()
+    now = int(time.time())
+    with SQL(control.cacheFile) as cur:
+        cur.executemany('REPLACE INTO cache (key, value, date) VALUES (?, ?, ?)', [(key, value, now) for key, value in values.items()])
+        cur.connection.commit()
 
 
 def cache_remove(key):

@@ -1980,3 +1980,67 @@ msgstr ""
 msgctxt "#30490"
 msgid "AnimeWorld"
 msgstr ""
+
+msgctxt "#30491"
+msgid "Use MyAnimeList score"
+msgstr ""
+
+msgctxt "#30492"
+msgid "Use AniList score"
+msgstr ""
+
+msgctxt "#30493"
+msgid "Use Kitsu score"
+msgstr ""
+
+msgctxt "#30494"
+msgid "Use AniDB episode scores"
+msgstr ""
+
+msgctxt "#30495"
+msgid "Rates shows and movies with this source's score, and episodes with their own episode score. Works with any skin: an item's rating comes from the first source turned on (in this order) that has a score. Skins that support it can show every source side by side, read as ListItem.Property(Rating.<source>), with a dash when there's no score."
+msgstr ""
+
+msgctxt "#30496"
+msgid "Adds each episode's AniDB score next to the other sources turned on. Shows and movies get no AniDB score: AniDB allows one request every few seconds, too slow for lists."
+msgstr ""
+
+msgctxt "#30497"
+msgid "SeaDex"
+msgstr ""
+
+msgctxt "#30498"
+msgid "TsukiHime"
+msgstr ""
+
+msgctxt "#30501"
+msgid "Prefetch Airing Calendar on Startup"
+msgstr ""
+
+msgctxt "#30502"
+msgid "Release Keyword Priority"
+msgstr ""
+
+msgctxt "#30503"
+msgid "Comma-separated keywords, highest priority first (e.g. Erai-raws, SubsPlease, Judas). Add 'keywords' to Sort Sourcing to use them."
+msgstr ""
+
+msgctxt "#30504"
+msgid "Add keywords"
+msgstr ""
+
+msgctxt "#30505"
+msgid "Include Keywords"
+msgstr ""
+
+msgctxt "#30506"
+msgid "AND: a release title must contain every include keyword. OR: it must contain at least one. Exclude keywords always remove a source."
+msgstr ""
+
+msgctxt "#30507"
+msgid "Comma-separated keywords a release title must contain, e.g. 1080p, dual audio. Case, spaces and punctuation are ignored."
+msgstr ""
+
+msgctxt "#30508"
+msgid "Comma-separated keywords that remove a source when its release title contains any of them, e.g. HEVC, CAM. Case, spaces and punctuation are ignored."
+msgstr ""

@@ -73,6 +73,11 @@
 					<default>true</default>
 					<control type="toggle"/>
 				</setting>
+				<setting id="calendar.prefetch.enabled" type="boolean" label="30501" help="">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
 				<setting id="interface.watchlist.data" type="boolean" label="30112" help="">
 					<level>0</level>
 					<default>true</default>
@@ -624,6 +629,26 @@
 						<dependency type="visible" setting="browser.api">anilist</dependency>
 					</dependencies>
 				</setting>
+				<setting id="general.score.mal" type="boolean" label="30491" help="30495">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="general.score.anilist" type="boolean" label="30492" help="30495">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="general.score.kitsu" type="boolean" label="30493" help="30495">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="general.score.anidb" type="boolean" label="30494" help="30496">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
 
 
 
@@ -797,6 +822,16 @@
 					</dependencies>
 				</setting>
 				<setting id="provider.nekobt" type="boolean" label="30457" help="">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="provider.seadex" type="boolean" label="30497" help="">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="provider.tsukihime" type="boolean" label="30498" help="">
 					<level>0</level>
 					<default>false</default>
 					<control type="toggle"/>
@@ -1573,7 +1608,7 @@
 					<control type="toggle"/>
 				</setting>
 				<setting id="general.release_title_filter.selection" type="integer" label="30309" help="" parent="general.release_title_filter.enabled">
-					<level>0</level>
+					<level>4</level>
 					<default>0</default>
 					<constraints>
 						<options>
@@ -1584,14 +1619,8 @@
 							<option label="30314">4</option>
 						</options>
 					</constraints>
-					<dependencies>
-						<dependency type="visible">
-							<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
-						</dependency>
-					</dependencies>
-					<control type="spinner" format="string"/>
 				</setting>
-				<setting id="general.release_title_filter.logic" type="integer" label="30315" help="" parent="general.release_title_filter.enabled">
+				<setting id="general.release_title_filter.logic" type="integer" label="30315" help="30506" parent="general.release_title_filter.enabled">
 					<level>0</level>
 					<default>0</default>
 					<constraints>
@@ -1607,7 +1636,7 @@
 					</dependencies>
 					<control type="spinner" format="string"/>
 				</setting>
-				<setting id="general.release_title_filter.value1" type="string" label="30310" help="" parent="general.release_title_filter.enabled">
+				<setting id="general.release_title_filter.include" type="string" label="30505" help="30507" parent="general.release_title_filter.enabled">
 					<level>0</level>
 					<default/>
 					<constraints>
@@ -1615,152 +1644,82 @@
 					</constraints>
 					<dependencies>
 						<dependency type="visible">
-							<and>
-								<condition operator="is" setting="general.release_title_filter.selection">0</condition>
-								<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
-							</and>
+							<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
 						</dependency>
 					</dependencies>
 					<control type="edit" format="string">
-						<heading>30310</heading>
+						<heading>30505</heading>
 					</control>
+				</setting>
+				<setting id="general.release_title_filter.exclude" type="string" label="30318" help="30508" parent="general.release_title_filter.enabled">
+					<level>0</level>
+					<default/>
+					<constraints>
+						<allowempty>true</allowempty>
+					</constraints>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
+						</dependency>
+					</dependencies>
+					<control type="edit" format="string">
+						<heading>30318</heading>
+					</control>
+				</setting>
+				<setting id="general.release_title_filter.value1" type="string" label="30310" help="" parent="general.release_title_filter.enabled">
+					<level>4</level>
+					<default/>
+					<constraints>
+						<allowempty>true</allowempty>
+					</constraints>
 				</setting>
 				<setting id="general.release_title_filter.value2" type="string" label="30311" help="" parent="general.release_title_filter.enabled">
-					<level>0</level>
+					<level>4</level>
 					<default/>
 					<constraints>
 						<allowempty>true</allowempty>
 					</constraints>
-					<dependencies>
-						<dependency type="visible">
-							<and>
-								<condition operator="is" setting="general.release_title_filter.selection">1</condition>
-								<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
-							</and>
-						</dependency>
-					</dependencies>
-					<control type="edit" format="string">
-						<heading>30311</heading>
-					</control>
 				</setting>
 				<setting id="general.release_title_filter.value3" type="string" label="30312" help="" parent="general.release_title_filter.enabled">
-					<level>0</level>
+					<level>4</level>
 					<default/>
 					<constraints>
 						<allowempty>true</allowempty>
 					</constraints>
-					<dependencies>
-						<dependency type="visible">
-							<and>
-								<condition operator="is" setting="general.release_title_filter.selection">2</condition>
-								<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
-							</and>
-						</dependency>
-					</dependencies>
-					<control type="edit" format="string">
-						<heading>30312</heading>
-					</control>
 				</setting>
 				<setting id="general.release_title_filter.value4" type="string" label="30313" help="" parent="general.release_title_filter.enabled">
-					<level>0</level>
+					<level>4</level>
 					<default/>
 					<constraints>
 						<allowempty>true</allowempty>
 					</constraints>
-					<dependencies>
-						<dependency type="visible">
-							<and>
-								<condition operator="is" setting="general.release_title_filter.selection">3</condition>
-								<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
-							</and>
-						</dependency>
-					</dependencies>
-					<control type="edit" format="string">
-						<heading>30313</heading>
-					</control>
 				</setting>
 				<setting id="general.release_title_filter.value5" type="string" label="30314" help="" parent="general.release_title_filter.enabled">
-					<level>0</level>
+					<level>4</level>
 					<default/>
 					<constraints>
 						<allowempty>true</allowempty>
 					</constraints>
-					<dependencies>
-						<dependency type="visible">
-							<and>
-								<condition operator="is" setting="general.release_title_filter.selection">4</condition>
-								<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
-							</and>
-						</dependency>
-					</dependencies>
-					<control type="edit" format="string">
-						<heading>30314</heading>
-					</control>
 				</setting>
 				<setting id="general.release_title_filter.exclude1" type="boolean" label="30318" help="" parent="general.release_title_filter.enabled">
-					<level>0</level>
+					<level>4</level>
 					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<and>
-								<condition operator="is" setting="general.release_title_filter.selection">0</condition>
-								<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
-							</and>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
 				</setting>
 				<setting id="general.release_title_filter.exclude2" type="boolean" label="30318" help="" parent="general.release_title_filter.enabled">
-					<level>0</level>
+					<level>4</level>
 					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<and>
-								<condition operator="is" setting="general.release_title_filter.selection">1</condition>
-								<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
-							</and>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
 				</setting>
 				<setting id="general.release_title_filter.exclude3" type="boolean" label="30318" help="" parent="general.release_title_filter.enabled">
-					<level>0</level>
+					<level>4</level>
 					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<and>
-								<condition operator="is" setting="general.release_title_filter.selection">2</condition>
-								<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
-							</and>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
 				</setting>
 				<setting id="general.release_title_filter.exclude4" type="boolean" label="30318" help="" parent="general.release_title_filter.enabled">
-					<level>0</level>
+					<level>4</level>
 					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<and>
-								<condition operator="is" setting="general.release_title_filter.selection">3</condition>
-								<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
-							</and>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
 				</setting>
 				<setting id="general.release_title_filter.exclude5" type="boolean" label="30318" help="" parent="general.release_title_filter.enabled">
-					<level>0</level>
+					<level>4</level>
 					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<and>
-								<condition operator="is" setting="general.release_title_filter.selection">4</condition>
-								<condition operator="is" setting="general.release_title_filter.enabled">true</condition>
-							</and>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
 				</setting>
 			</group>
 
@@ -1771,6 +1730,16 @@
 					<data>RunPlugin(plugin://plugin.video.otaku/sort_select?setting=true)</data>
 					<control type="button" format="action">
 						<close>true</close>
+					</control>
+				</setting>
+				<setting id="general.sort.keywords" type="string" label="30502" help="30503">
+					<level>0</level>
+					<default/>
+					<constraints>
+						<allowempty>true</allowempty>
+					</constraints>
+					<control type="edit" format="string">
+						<heading>30502</heading>
 					</control>
 				</setting>
 				<setting id="source.select.view_mode" type="string" label="30487" help="">

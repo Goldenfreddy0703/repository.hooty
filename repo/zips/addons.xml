@@ -306,7 +306,7 @@ Changelog 0.0.1:
 			Rework for Seren 2.0
 		</news>
 	</extension>
-</addon><addon id="context.themoviedb.helper" version="2.0.0" name="TMDbHelper - Additional Context Menu Items" provider-name="jurialmunkey">
+</addon><addon id="context.themoviedb.helper" version="2.0.1" name="TMDbHelper - Additional Context Menu Items" provider-name="jurialmunkey">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
         <import addon="plugin.video.themoviedb.helper" version="6.9.5" />
@@ -337,23 +337,23 @@ Changelog 0.0.1:
                 </item>
                 <item library="context.py" args="modify_identifier">
                     <label>$ADDON[context.themoviedb.helper 32001]</label>
-                    <visible>[Skin.HasSetting(TMDbHelper.Service)]</visible>
+                    <visible>[Skin.HasSetting(TMDbHelper.Service)] + String.IsEmpty(ListItem.Property(hide_tmdbhelper_contextmenu))</visible>
                 </item>
                 <item library="context.py" args="revoke_trakt">
                     <label>$ADDON[context.themoviedb.helper 32002]</label>
-                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))]</visible>
+                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))] + String.IsEmpty(ListItem.Property(hide_tmdbhelper_contextmenu))</visible>
                 </item>
                 <item library="context.py" args="invalidate_trakt_sync">
                     <label>$ADDON[context.themoviedb.helper 32003]</label>
-                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))]</visible>
+                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))] + String.IsEmpty(ListItem.Property(hide_tmdbhelper_contextmenu))</visible>
                 </item>
                 <item library="context.py" args="authenticate_trakt">
                     <label>$ADDON[context.themoviedb.helper 32004]</label>
-                    <visible>[String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))]</visible>
+                    <visible>[String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))] + String.IsEmpty(ListItem.Property(hide_tmdbhelper_contextmenu))</visible>
                 </item>
                 <item library="context.py" args="open_settings">
                     <label>$LOCALIZE[5]</label>
-                    <visible>True</visible>
+                    <visible>String.IsEmpty(ListItem.Property(hide_tmdbhelper_contextmenu))</visible>
                 </item>
             </menu>
         </menu>
@@ -1880,13 +1880,13 @@ Initial release
             Debrid account status now visible from Seren settings
         </news>
     </extension>
-</addon><addon id="plugin.video.themoviedb.helper" version="6.22.8" name="TMDb Helper" provider-name="jurialmunkey">
+</addon><addon id="plugin.video.themoviedb.helper" version="6.22.9" name="TMDb Helper" provider-name="jurialmunkey">
 <requires>
   <import addon="xbmc.python" version="3.0.1" />
   <import addon="script.module.requests" version="2.9.1" />
   <import addon="script.module.pil" version="1.1.7" />
   <import addon="script.module.addon.signals" version="0.0.6" />
-  <import addon="script.module.jurialmunkey" version="0.2.39" />
+  <import addon="script.module.jurialmunkey" version="0.2.41" />
   <import addon="script.module.infotagger" version="0.1.0" />
   <import addon="script.module.qrcode" version="6.1.0" />
 </requires>
@@ -2395,7 +2395,7 @@ Initial release
     </assets>
   </extension>
 
-</addon><addon id="script.module.jurialmunkey" name="jurialmunkey common" provider-name="jurialmunkey" version="0.2.39">
+</addon><addon id="script.module.jurialmunkey" name="jurialmunkey common" provider-name="jurialmunkey" version="0.2.41">
   <requires>
     <import addon="xbmc.python" version="3.0.1" />
     <import addon="script.module.requests" version="2.9.1" />
@@ -2403,9 +2403,13 @@ Initial release
   </requires>
   <extension point="xbmc.python.module" library="resources/modules" />
   <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Common code for jurialmunkey add-ons</summary>
     <description lang="en_GB">Common code required by TMDbHelper and other related jurialmunkey add-ons</description>
-    <description lang="zh_CN">TMDb 助手及其他相关 jurialmunkey 插件所需的通用代码</description>
     <license>GPL-3.0-or-later</license>
+    <news>- Redact bearer tokens and authentication tokens from request error logs
+- Give each thread its own SimpleCache connection and close it explicitly
+- Isolate cache state and repair empty databases
+- Fix parameter parsing when values contain more than one '='</news>
     <website>https://github.com/jurialmunkey/script.module.jurialmunkey</website>
     <assets>
       <icon>icon.png</icon>
@@ -2467,7 +2471,7 @@ Benutzer melden diverse Segmente die dann automatisch übersprungen werden.
             <fanart>resources/images/fanart.jpg</fanart>
         </assets>
     </extension>
-</addon><addon id="script.skinvariables" version="2.3.21" name="Skin Variables" provider-name="jurialmunkey">
+</addon><addon id="script.skinvariables" version="2.3.23" name="Skin Variables" provider-name="jurialmunkey">
 <requires>
   <import addon="xbmc.python" version="3.0.0" />
   <import addon="script.module.jurialmunkey" version="0.2.39" />
